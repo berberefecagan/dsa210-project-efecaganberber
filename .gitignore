@@ -1,0 +1,8 @@
+# raw data from nesine account (not uploading)
+data/raw/
+*.har
+nesine_raw_*.json
+
+# python
+__pycache__/
+.ipynb_checkpoints/
