@@ -14,7 +14,7 @@ I will download my own coupon history and account transactions from my Nesine ac
 I wrote my predictions in HYPOTHESES.md before looking at the data.
 
 ## Progress
-- [ ] Data collection
+- [x] Data collection
 - [ ] Data cleaning
 - [ ] EDA
 - [ ] Hypothesis tests
