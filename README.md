@@ -16,7 +16,7 @@ I wrote my predictions in HYPOTHESES.md before looking at the data.
 ## Progress
 - [x] Data collection
 - [x] Data cleaning
-- [ ] EDA
+- [x] EDA
 - [ ] Hypothesis tests
 - [ ] Machine learning
 - [ ] Final report
