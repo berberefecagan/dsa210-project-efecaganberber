@@ -74,4 +74,25 @@ plt.ylabel("Number of coupons")
 plt.tight_layout()
 plt.savefig(reports / "eda_7_near_miss.png", dpi=300)
 
-print("3 charts saved in the reports folder")
+# 8) number of matches in a coupon (without the system coupon, it has no single total odds)
+normal = coupons[coupons["is_system"] == 0].copy()
+normal["expected"] = 1 / normal["total_odds"]
+normal["size"] = normal["n_legs"].clip(upper=5)
+by_size = normal.groupby("size").agg(n=("won", "size"), won=("won", "sum"), expected=("expected", "sum"))
+print(by_size.round(1))
+print("Spearman correlation of number of matches and stake:",
+      round(coupons["n_legs"].corr(coupons["stake_u"], method="spearman"), 2))
+
+x = np.arange(len(by_size))
+plt.figure(figsize=(9, 5))
+plt.bar_label(plt.bar(x - 0.2, by_size["expected"], width=0.38, color="lightgray", label="wins the odds say"), fmt="%.1f")
+plt.bar_label(plt.bar(x + 0.2, by_size["won"], width=0.38, label="my real wins"), fmt="%d")
+plt.xticks(x, [f"{name}\nn = {n}" for name, n in zip(["1", "2", "3", "4", "5 or more"], by_size["n"])])
+plt.title("I have never won a coupon with 5 or more matches")
+plt.xlabel("Number of matches in the coupon")
+plt.ylabel("Number of won coupons")
+plt.legend()
+plt.tight_layout()
+plt.savefig(reports / "eda_8_coupon_size.png", dpi=300)
+
+print("4 charts saved in the reports folder")
