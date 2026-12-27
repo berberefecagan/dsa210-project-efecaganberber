@@ -29,6 +29,31 @@ In test 1 HA has both directions because my question from the start was "more or
 
 Prediction 8 (my total profit or loss) is not a test, I will just compare it with the real number.
 
+## Results
+The limit with the Bonferroni correction is 0.05 / 7 = 0.0071. H0 is rejected only if the p-value is below this limit.
+
+| # | p-value | Decision | Was my prediction right? |
+|---|---|---|---|
+| 1 | < 0.001 | Reject H0 | No, I win less often than the odds say (209 wins, the odds say about 246) |
+| 2 | 0.979 | Do not reject H0 | No, the result is almost the same in all three groups |
+| 3 | 0.744 | Do not reject H0 | It fits the data, I see no difference |
+| 4 | 0.341 | Do not reject H0 | Not clear, I am a little better but it can be chance |
+| 5 | 0.185 | Do not reject H0 | No, match result is the third best of 8 types |
+| 6 | 0.894 | Do not reject H0 | No, live bets are not worse in my data |
+| 7 | 0.043 | Do not reject H0 | Not clear, my stakes are a bit higher after losing by one match, but it does not pass the Bonferroni limit |
+| 8 | no test | - | Yes, I am at a loss: -25.4% of the money I staked |
+
+The clearest result is test 1. To show it, I made 1000 random Efes who play the same coupons with the same stakes and win as often as the odds say:
+
+![1000 random Efes and me](reports/test_1_random_efes.png)
+
+Only 77 of them lost more than me.
+
+### Limits
+- Nesine keeps a share in the odds, so the real chances are lower than 1 / odds. I don't know this share. If it is 5%, my result is still too low (p = 0.009). If it is 10%, it is normal (p = 0.21). So I can't say I am bad at picking, only that I win less often than the odds say.
+- Not rejecting H0 does not mean there is no difference. Some groups are small, for example 44 live bets and 53 Galatasaray picks.
+- Some picks are from the same match and some coupons are from the same day, so they are not completely independent.
+
 ## Progress
 - [x] Data collection
 - [x] Data cleaning
