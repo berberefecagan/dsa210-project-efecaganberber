@@ -58,6 +58,6 @@ Only 77 of them lost more than me.
 - [x] Data collection
 - [x] Data cleaning
 - [x] EDA
-- [ ] Hypothesis tests
+- [x] Hypothesis tests
 - [ ] Machine learning
 - [ ] Final report
