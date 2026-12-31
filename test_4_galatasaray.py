@@ -19,7 +19,7 @@ for name, group in [("Galatasaray", gs), ("other", other)]:
 
 # my prediction was "better", so HA is one-sided
 t = stats.ttest_ind(gs["residual"], other["residual"], equal_var=False, alternative="greater")
-print("Welch t:", round(t.statistic, 3), " p-value (one-sided):", round(t.pvalue, 3))
+print("Welch t:", round(t.statistic, 3), " df:", round(t.df), " p-value (one-sided):", round(t.pvalue, 3))
 
 ci = stats.ttest_ind(gs["residual"], other["residual"], equal_var=False).confidence_interval(0.95)
 print("Galatasaray minus other:", round(gs["residual"].mean() - other["residual"].mean(), 3),

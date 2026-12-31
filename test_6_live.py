@@ -19,7 +19,7 @@ for name, group in [("live", live), ("normal", normal)]:
 
 # my prediction was "worse", so HA is one-sided
 t = stats.ttest_ind(live["residual"], normal["residual"], equal_var=False, alternative="less")
-print("Welch t:", round(t.statistic, 3), " p-value (one-sided):", round(t.pvalue, 3))
+print("Welch t:", round(t.statistic, 3), " df:", round(t.df), " p-value (one-sided):", round(t.pvalue, 3))
 
 ci = stats.ttest_ind(live["residual"], normal["residual"], equal_var=False).confidence_interval(0.95)
 print("live minus normal:", round(live["residual"].mean() - normal["residual"].mean(), 3),

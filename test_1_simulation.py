@@ -3,6 +3,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy import stats
 
 folder = Path(__file__).resolve().parent
 coupons = pd.read_csv(folder / "data" / "processed" / "coupons_features.csv")
@@ -24,6 +25,10 @@ print("wins if H0 is true:", round(expected, 1))
 print("my wins:", my_wins)
 print("random tries as far from it as me:", as_far, "of 10000")
 print("p-value:", as_far / 10000)
+
+gap = picks["residual"].mean()
+error = stats.sem(picks["residual"]) * stats.t.ppf(0.975, len(picks) - 1)
+print(f"win rate minus what the odds say: {gap:.3f}  95% CI: {gap - error:.3f} to {gap + error:.3f}")
 
 # Nesine keeps a share in the odds, so the real chances are lower than 1 / odds
 for share in [0.05, 0.10, 0.15]:
